@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bebidas - LA ESQUINA DEL SABOR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-dark: #c1121f;
+            --secondary: #f4a261;
+            --accent: #2a9d8f;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #2d3748;
+            --text-light: #718096;
+            --gradient: linear-gradient(135deg, #e63946 0%, #f4a261 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 50px rgba(0, 0, 0, 0.2);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Header */
+        #header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            position: relative;
+            color: var(--text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .cart-icon {
+            position: relative;
+            color: var(--primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .drinks-page {
+            padding-top: 120px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+        }
+
+        .drinks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .drink-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.8rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .drink-item:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: var(--secondary);
+            transform: translateY(-4px);
+        }
+
+        .drink-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .drink-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .drink-name { font-weight: 600; color: var(--light); }
+        .drink-price { color: var(--secondary); font-weight: 700; }
+
+        .btn-add-cart {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0.8rem 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-add-cart:hover { background: var(--primary-dark); }
+
+        .cart-float {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(230,57,70,0.4);
+            cursor: pointer;
+            z-index: 999;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .footer-slogan {
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #25D366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        /* Modal */
+        .customization-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 100%;
+            color: var(--text);
+            text-align: center;
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .radio-label {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .radio-label:hover { border-color: var(--primary); }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-cancel, .btn-confirm {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-cancel { background: #6c757d; color: white; }
+        .btn-cancel:hover { background: #5a6268; }
+        .btn-confirm { background: var(--primary); color: white; }
+        .btn-confirm:hover { background: var(--primary-dark); }
+    </style>
+</head>
+<body>
+<header id="header">
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-drumstick-bite"></i><span>LA ESQUINA DEL SABOR</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="menu.html">Menú</a></li>
+            <li><a href="bebidas.html">Bebidas</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="carrito.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="drinks-page">
+    <h2 class="section-title">Bebidas</h2>
+    <div class="drinks-grid">
+        <div class="drink-item"><div class="drink-info"><img src="images/concordia-pina.jpg" class="drink-image"><div><div class="drink-name">Concordia Piña</div><div class="drink-price">S/ 2.00</div></div></div><button class="btn-add-cart" onclick="addToCart(12, 'Concordia Piña', 2.00)">Agregar</button></div>
+        <div class="drink-item"><div class="drink-info"><img src="images/concordia-fresa.jpg" class="drink-image"><div><div class="drink-name">Concordia Fresa</div><div class="drink-price">S/ 2.00</div></div></div><button class="btn-add-cart" onclick="addToCart(13, 'Concordia Fresa', 2.00)">Agregar</button></div>
+        <div class="drink-item"><div class="drink-info"><img src="images/fanta-naranja.jpg" class="drink-image"><div><div class="drink-name">Fanta Naranja</div><div class="drink-price">S/ 3.00</div></div></div><button class="btn-add-cart" onclick="addToCart(14, 'Fanta Naranja', 3.00)">Agregar</button></div>
+        <div class="drink-item"><div class="drink-info"><img src="images/fanta-fresa.jpg" class="drink-image"><div><div class="drink-name">Fanta Fresa</div><div class="drink-price">S/ 3.00</div></div></div><button class="btn-add-cart" onclick="addToCart(15, 'Fanta Fresa', 3.00)">Agregar</button></div>
+        <div class="drink-item"><div class="drink-info"><img src="images/pepsi.jpg" class="drink-image"><div><div class="drink-name">Pepsi</div><div class="drink-price">S/ 2.00</div></div></div><button class="btn-add-cart" onclick="addToCart(16, 'Pepsi', 2.00)">Agregar</button></div>
+        <div class="drink-item"><div class="drink-info"><img src="images/guarana.jpg" class="drink-image"><div><div class="drink-name">Guaraná</div><div class="drink-price">S/ 2.00</div></div></div><button class="btn-add-cart" onclick="addToCart(17, 'Guaraná', 2.00)">Agregar</button></div>
+        <div class="drink-item"><div class="drink-info"><img src="images/coca-cola.jpg" class="drink-image"><div><div class="drink-name">Coca Cola</div><div class="drink-price">S/ 4.00</div></div></div><button class="btn-add-cart" onclick="addToCart(18, 'Coca Cola', 4.00)">Agregar</button></div>
+        <div class="drink-item"><div class="drink-info"><img src="images/inca-kola.jpg" class="drink-image"><div><div class="drink-name">Inca Kola</div><div class="drink-price">S/ 4.00</div></div></div><button class="btn-add-cart" onclick="addToCart(19, 'Inca Kola', 4.00)">Agregar</button></div>
+        <div class="drink-item"><div class="drink-info"><img src="images/sporade.jpg" class="drink-image"><div><div class="drink-name">Sporade</div><div class="drink-price">S/ 2.50</div></div></div><button class="btn-add-cart" onclick="addToCart(20, 'Sporade', 2.50)">Agregar</button></div>
+        <div class="drink-item"><div class="drink-info"><img src="images/agua-cielo.jpg" class="drink-image"><div><div class="drink-name">Agua Cielo</div><div class="drink-price">S/ 2.00</div></div></div><button class="btn-add-cart" onclick="addToCart(21, 'Agua Cielo', 2.00)">Agregar</button></div>
+    </div>
+</section>
+
+<div class="cart-float" onclick="window.location.href='carrito.html'">
+    <i class="fas fa-shopping-cart"></i> <span>Ver Carrito (<span id="cart-total-items">0</span>)</span>
+</div>
+
+<footer class="footer">
+    <div class="footer-logo"><i class="fas fa-drumstick-bite"></i> LA ESQUINA DEL SABOR</div>
+    <p class="footer-slogan">SABOR QUE TE HACE VOLVER</p>
+    <p>© 2025 La Esquina del Sabor. Todos los derechos reservados.</p>
+</footer>
+
+<a href="https://wa.me/51933642183" class="whatsapp-float" target="_blank" title="Contáctanos por WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function updateCartCount() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.querySelector('.cart-count').textContent = totalItems;
+        document.getElementById('cart-total-items').textContent = totalItems;
+    }
+
+    function addToCart(id, name, price) {
+        const modalContent = `
+            <div class="modal-content">
+                <h3 class="modal-title">Seleccionar tipo de bebida</h3>
+                <div class="option-group">
+                    <h4 class="option-title">¿Cómo quieres tu ${name}?</h4>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="bebida-tipo" value="Helada" checked>
+                            <span>Helada </span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="bebida-tipo" value="Sin Helar">
+                            <span>Sin Helar</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+                    <button class="btn-confirm" onclick="confirmarBebida(${id}, '${name}', ${price})">Agregar al Carrito</button>
+                </div>
+            </div>
+        `;
+
+        const modal = document.createElement('div');
+        modal.className = 'customization-modal';
+        modal.innerHTML = modalContent;
+        document.body.appendChild(modal);
+    }
+
+    function confirmarBebida(id, name, price) {
+        const tipoBebida = document.querySelector('input[name="bebida-tipo"]:checked').value;
+        const existingItem = cart.find(item => item.id === id && item.tipo === tipoBebida);
+
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({
+                id,
+                name: `${name} (${tipoBebida})`,
+                price: parseFloat(price),
+                quantity: 1,
+                tipo: tipoBebida
+            });
+        }
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+        closeModal();
+    }
+
+    function closeModal() {
+        const modal = document.querySelector('.customization-modal');
+        if (modal) modal.remove();
+    }
+
+    updateCartCount();
+</script>
+</body>
+</html>
